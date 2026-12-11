@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<title>Calc · Documentation</title>
+<meta name="description" content="A private, in-browser math solver for arithmetic, algebra, equations and calculus, with step-by-step working in clean notation.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index,follow">
+<style>
+/* harsh.bet docs kit v1. One self-contained page per app; edit --accent per app. */
+:root{
+  --accent:#4f46e5;--accent-ink:var(--accent);
+  --bg:#f7f7f5;--panel:#ffffff;--panel-2:#f1f1ee;--ink:#17181b;--ink-2:#4a4d55;--ink-3:#7a7e88;
+  --line:#e3e3df;--code:#f3f2ee;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);
+  --soft:color-mix(in oklab,var(--accent) 12%,transparent);
+  --soft-2:color-mix(in oklab,var(--accent) 22%,transparent);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){:root{--accent-ink:color-mix(in oklab,var(--accent) 50%,#fff);
+  --bg:#0e0f12;--panel:#16181d;--panel-2:#1c1f25;--ink:#eceef2;--ink-2:#b7bcc6;--ink-3:#868c98;
+  --line:#272b33;--code:#1b1e24;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:hidden}
+a{color:var(--accent-ink);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--panel);padding:8px 12px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);
+  background:color-mix(in oklab,var(--bg) 82%,transparent);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;color:var(--ink);text-decoration:none;min-width:0}
+.dot{width:22px;height:22px;border-radius:7px;background:var(--accent);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);flex:none}
+.brand small{color:var(--ink-3);font-weight:500}
+.bar .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);text-decoration:none;font-size:14px;font-weight:550;white-space:nowrap}
+.btn:hover{border-color:var(--accent-ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent-ink);color:#fff}
+
+/* hero */
+.hero{max-width:1180px;margin:0 auto;padding:44px 20px 8px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent-ink);background:var(--soft);padding:7px 10px;border-radius:999px}
+.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.05;letter-spacing:-.02em;margin:16px 0 10px}
+.hero p.lede{font-size:clamp(17px,2.2vw,20px);color:var(--ink-2);max-width:760px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-size:13px;padding:5px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--ink-2)}
+
+/* layout */
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px}
+nav.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;font-size:14px}
+nav.toc b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);margin-bottom:8px}
+nav.toc a{display:block;padding:6px 10px;border-left:2px solid var(--line);color:var(--ink-2);text-decoration:none}
+nav.toc a.on{color:var(--ink);border-left-color:var(--accent-ink);background:var(--soft);border-radius:0 8px 8px 0}
+nav.toc details summary{display:none}
+main{min-width:0}
+section{scroll-margin-top:80px;padding-top:8px;margin-bottom:56px}
+h2{font-size:clamp(24px,3.2vw,30px);letter-spacing:-.01em;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+h2 .n{font:600 13px/1 var(--mono);color:var(--accent-ink);background:var(--soft);padding:6px 8px;border-radius:8px}
+h3{font-size:19px;margin:28px 0 8px}
+h4{font-size:15px;margin:18px 0 6px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em}
+.sub{color:var(--ink-2);margin:0 0 18px}
+p,li{color:var(--ink)}
+ul,ol{padding-left:22px}
+li+li{margin-top:4px}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+
+/* cards */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 14px;box-shadow:var(--shadow)}
+.card h4{margin:0 0 6px;text-transform:none;letter-spacing:0;font-size:16px;color:var(--ink)}
+.card p{margin:0;color:var(--ink-2);font-size:15px}
+.card .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--accent-ink);margin-bottom:10px;font-size:18px}
+.stat{font:700 clamp(24px,3vw,30px)/1.1 var(--sans);letter-spacing:-.02em}
+.stat+small{color:var(--ink-3);font-size:13px}
+
+/* flow diagram */
+.flow{display:flex;align-items:stretch;gap:0;margin:20px 0;overflow-x:auto;padding-bottom:4px}
+.flow .step{flex:1 1 0;min-width:150px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;position:relative}
+.flow .step b{display:block;font-size:15px}
+.flow .step span{display:block;color:var(--ink-2);font-size:13.5px;margin-top:4px}
+.flow .step .k{font:600 11px/1 var(--mono);color:var(--accent-ink);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;display:block}
+.flow .arrow{flex:0 0 28px;display:grid;place-items:center;color:var(--ink-3)}
+.flow .arrow::before{content:"→";font-size:20px}
+@media (max-width:760px){.flow{flex-direction:column}.flow .arrow{flex-basis:26px}.flow .arrow::before{content:"↓"}}
+
+/* callouts */
+.note{border:1px solid var(--soft-2);background:var(--soft);border-radius:var(--r);padding:14px 16px;margin:18px 0}
+.note.warn{border-color:color-mix(in oklab,#d97706 40%,transparent);background:color-mix(in oklab,#d97706 10%,transparent)}
+.note b:first-child{display:block;margin-bottom:2px}
+.note p{margin:4px 0 0}
+
+/* math */
+.eq{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:14px 16px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.15em}
+.eq .cap{display:block;font-size:13px;color:var(--ink-3);margin-top:8px}
+math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",serif}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin:16px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);background:var(--panel-2)}
+tr:last-child td{border-bottom:0}
+td code,li code,p code{font:13.5px var(--mono);background:var(--code);padding:1px 5px;border-radius:5px;word-break:break-word}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:13px/1.55 var(--mono)}
+
+/* key-value + tags */
+dl.kv{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:14px 0}
+dl.kv dt{font-weight:600}
+dl.kv dd{margin:0;color:var(--ink-2)}
+@media (max-width:560px){dl.kv{grid-template-columns:1fr}dl.kv dd{margin-bottom:8px}}
+.tag{display:inline-block;font:600 12px/1 var(--sans);padding:5px 8px;border-radius:6px;background:var(--panel-2);border:1px solid var(--line);color:var(--ink-2);margin:2px 4px 2px 0}
+.tag.a{background:var(--soft);border-color:var(--soft-2);color:var(--accent-ink)}
+
+/* numbered steps */
+ol.steps{list-style:none;padding:0;counter-reset:s;margin:16px 0}
+ol.steps>li{counter-increment:s;position:relative;padding:2px 0 14px 44px;margin:0}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--accent-ink);font:700 13px/28px var(--sans);text-align:center}
+ol.steps>li::after{content:"";position:absolute;left:13.5px;top:32px;bottom:2px;width:1px;background:var(--line)}
+ol.steps>li:last-child::after{display:none}
+
+/* faq */
+details.faq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+details.faq summary{cursor:pointer;font-weight:600;list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";float:right;color:var(--ink-3)}
+details.faq[open] summary::after{content:"–"}
+figure{margin:18px 0}
+figure svg{max-width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--ink-3);margin-top:6px}
+
+footer{border-top:1px solid var(--line);color:var(--ink-3);font-size:14px}
+footer .in{max-width:1180px;margin:0 auto;padding:24px 20px calc(32px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+
+/* phone */
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr;gap:12px;padding-top:12px}
+  nav.toc{position:static;max-height:none}
+  nav.toc details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  nav.toc details summary{display:block;cursor:pointer;font-weight:600}
+  nav.toc b{display:none}
+  nav.toc details[open] summary{margin-bottom:8px}
+  .hero{padding-top:28px}
+  .brand small{display:none}
+}
+@media print{.bar,nav.toc{display:none}.wrap{display:block}body{background:#fff}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../"><span class="dot" aria-hidden="true"></span>Calc <small>Documentation</small></a>
+  <span class="sp"></span>
+  <a class="btn primary" href="../">Open Calc</a>
+</div></header>
+
+<div class="hero">
+  <span class="eyebrow">Documentation</span>
+  <h1>Calc</h1>
+  <p class="lede">A private, in-browser math solver for arithmetic, algebra, equations and calculus, with step-by-step working in clean notation.</p>
+  <div class="meta"><span class="chip">harsh.bet/calc</span><span class="chip">Updated December 11, 2026</span></div>
+</div>
+
+<div class="wrap">
+  <nav class="toc" aria-label="On this page"><details open><summary>Contents</summary><b>On this page</b>
+    <!-- TOC links are filled in by the script below from the section headings -->
+  </details></nav>
+  <main id="content">
+    <section id="overview">
+      <h2>Overview</h2>
+      <p class="sub">Type a math problem, press Enter, and get the answer with its working typeset in clean notation. Everything is solved inside your browser; nothing is sent anywhere.</p>
+      <div class="grid">
+        <div class="card"><div class="ico" aria-hidden="true">＋</div><h4>Arithmetic</h4><p>Numbers, functions and constants evaluated to up to 14 significant digits.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">≡</div><h4>Algebra</h4><p>Simplify, expand and factor polynomials and expressions.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">=</div><h4>Equations</h4><p>Solve for a variable; every root is listed, complex ones included.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">∂</div><h4>Calculus</h4><p>Derivatives and indefinite integrals (with the <code>+ C</code>).</p></div>
+      </div>
+      <p>Around the solver: a live preview of what you typed, a symbol pad for touch screens, one-tap examples, an on-device history of your last 20 problems, and a light, dark or system theme.</p>
+    </section>
+
+    <section id="use">
+      <h2>How to use it</h2>
+      <ol class="steps">
+        <li><b>Type a problem</b> in plain text, like <code>solve x^2 - 5x + 6 = 0</code> or <code>derivative of sin(x)</code>. The preview underneath shows how Calc reads it.</li>
+        <li><b>Press Enter</b> (or the Solve button). Shift+Enter adds a new line instead; Ctrl+Enter or Cmd+Enter also solves.</li>
+        <li><b>Read the result</b>: a badge with the problem type, the answer in large type with a plain-text copy under it, then the numbered steps.</li>
+        <li><b>Come back to it</b> from History on the side; tapping an entry solves it again.</li>
+      </ol>
+      <h3>What to type</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Problem</th><th>Example</th><th>Answer</th></tr></thead>
+        <tbody>
+          <tr><td>Arithmetic</td><td><code>2+2*3</code></td><td><code>8</code></td></tr>
+          <tr><td>Simplify</td><td><code>simplify (x^2 + 2x + 1)</code></td><td><code>(1+x)^2</code></td></tr>
+          <tr><td>Expand</td><td><code>expand (x+1)^3</code></td><td><code>1+3*x+3*x^2+x^3</code></td></tr>
+          <tr><td>Factor</td><td><code>factor x^2 - 9</code></td><td><code>(-3+x)*(3+x)</code></td></tr>
+          <tr><td>Equation</td><td><code>solve x^2 - 5x + 6 = 0</code></td><td><code>x=2, x=3</code></td></tr>
+          <tr><td>Derivative</td><td><code>d/dx x^3</code></td><td><code>3*x^2</code></td></tr>
+          <tr><td>Integral</td><td><code>∫ x^2 dx</code></td><td><code>(1/3)*x^3 + C</code></td></tr>
+        </tbody>
+      </table></div>
+      <h3>Keys and tips</h3>
+      <dl class="kv">
+        <dt>Enter</dt><dd>Solve</dd>
+        <dt>Shift+Enter</dt><dd>New line</dd>
+        <dt>Esc</dt><dd>Close the symbol pad</dd>
+        <dt>Phone</dt><dd>Open <em>Symbols</em> for √, π, powers, trig and calculus keys. Keys insert at the cursor and wrap any selected text, so selecting <code>x+1</code> and tapping √ gives <code>sqrt(x+1)</code>.</dd>
+      </dl>
+    </section>
+
+    <section id="features">
+      <h2>Features in detail</h2>
+      <div class="grid">
+        <div class="card"><h4>Live preview</h4><p>On by default. About 200 ms after you stop typing, your input is typeset. It stays blank while the input is unfinished: a trailing operator, unbalanced brackets, or nothing to show yet.</p></div>
+        <div class="card"><h4>Symbol pad</h4><p>Rows for basic operators, powers and roots, fractions and absolute value, constants, trig and log, calculus and algebra commands, variables, and backspace. Off by default.</p></div>
+        <div class="card"><h4>Examples</h4><p>Seven chips (arithmetic, simplify, solve, factor, derivative, integral, expand) fill the box and solve at once.</p></div>
+        <div class="card"><h4>History</h4><p>The last 20 solved problems, newest first. Solving the same input again moves it to the top. <em>Clear</em> empties it.</p></div>
+        <div class="card"><h4>Theme</h4><p>The header button cycles System → Light → Dark.</p></div>
+        <div class="card"><h4>Install</h4><p>A web app manifest lets you add Calc to a home screen as a standalone app.</p></div>
+      </div>
+      <h3>Accepted notation</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>You type</th><th>Read as</th></tr></thead>
+        <tbody>
+          <tr><td><code>2x</code>, <code>3(x+1)</code>, <code>(x+1)(x-1)</code>, <code>(x)2</code></td><td>Implicit multiplication: <code>2*x</code>, <code>3*(x+1)</code>, …</td></tr>
+          <tr><td><code>×</code> <code>÷</code> <code>−</code></td><td><code>*</code> <code>/</code> <code>-</code></td></tr>
+          <tr><td><code>π</code>, <code>∞</code></td><td><code>pi</code>, <code>Infinity</code></td></tr>
+          <tr><td><code>√16</code>, <code>√x</code>, <code>√(x+1)</code>, <code>∛</code></td><td><code>sqrt(…)</code>, <code>cbrt(…)</code></td></tr>
+          <tr><td><code>ln(x)</code></td><td><code>log(x)</code> (natural log); <code>log10(x)</code> is base 10</td></tr>
+          <tr><td><code>nthRoot(x, n)</code></td><td><code>nthroot</code></td></tr>
+          <tr><td><code>1e10</code>, <code>2.5e-3</code></td><td>Scientific notation, not <code>1*e10</code></td></tr>
+          <tr><td><code>log10(100)</code></td><td>A function name, not <code>log1*0(…)</code></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <div class="flow">
+        <div class="step"><span class="k">parse.ts</span><b>Detect type</b><span>Command words, <code>=</code>, or free variables decide the problem</span></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="step"><span class="k">parse.ts</span><b>Normalise</b><span>Unicode, roots, implicit multiplication</span></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="step"><span class="k">solve.ts</span><b>Dispatch</b><span>math.js for numbers, nerdamer for symbols</span></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="step"><span class="k">Math.tsx</span><b>Typeset</b><span>KaTeX renders the answer and steps</span></div>
+      </div>
+      <h3>1. Detecting the problem type</h3>
+      <p><code>parseProblem</code> in <code>src/solver/parse.ts</code> checks the input in a fixed order, and the first match wins:</p>
+      <ol>
+        <li><b>Derivative</b>: starts with <code>d/dx</code> (any letter), or with <em>derivative</em>, <em>differentiate</em> or <em>diff</em>.</li>
+        <li><b>Integral</b>: contains <code>∫</code>, <em>integrate</em>, <em>integral</em> or <em>antiderivative</em>. A trailing differential such as <code>dx</code> is peeled off and sets the variable; <code>dx</code> alone means the integral of 1.</li>
+        <li><b>Equation</b>: starts with <em>solve</em>, or contains <code>=</code> without starting with simplify, expand or factor.</li>
+        <li><b>Factor</b>, <b>Expand</b>, <b>Simplify</b>: the leading command word (<em>factorize</em> and <em>factorise</em> work too).</li>
+        <li><b>Evaluate words</b> (<em>evaluate</em>, <em>calculate</em>, <em>compute</em>, <em>what is</em>…): arithmetic if no free variable is left, simplify if one is.</li>
+        <li><b>Bare expression</b>: arithmetic when, after removing known names (pi, e, sqrt, sin, cos, tan, their inverses, log, ln, abs, exp, mod) and scientific notation, no letters remain; otherwise simplify.</li>
+      </ol>
+      <p>The variable comes from phrases like <em>with respect to y</em>, <em>wrt t</em>, <em>for a</em>, <em>in terms of</em> or <code>d/dt</code>. Without one, Calc prefers <code>x</code>, then <code>y</code>, then the first single letter that is not <code>e</code>.</p>
+      <h3>2. Normalising the expression</h3>
+      <p><code>normalizeExpr</code> rewrites loose input into something both engines accept: unicode operators to ASCII, <code>√</code> and <code>∛</code> to function calls, <code>ln</code> to <code>log</code>, a digit before a letter or bracket to a product (except in scientific notation or a name like <code>log10</code>), <code>)(</code> and <code>x(</code> to products (but not <code>sin(</code>), <code>)x</code> to a product, and finally all spaces removed.</p>
+      <h3>3. Solving</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Type</th><th>Engine call</th><th>Steps shown</th></tr></thead>
+        <tbody>
+          <tr><td>Arithmetic</td><td>math.js <code>evaluate</code>, formatted to 14 significant digits with trailing zeros trimmed</td><td>Expression, Result</td></tr>
+          <tr><td>Simplify</td><td>nerdamer <code>simplify(…)</code></td><td>Input, Simplified</td></tr>
+          <tr><td>Expand</td><td>nerdamer <code>expand(…)</code></td><td>Input, Expanded</td></tr>
+          <tr><td>Factor</td><td>nerdamer <code>factor(…)</code></td><td>Input, Factored form</td></tr>
+          <tr><td>Equation</td><td>nerdamer <code>solve(lhs=rhs, v)</code></td><td>Equation, Move all terms to one side, Solution(s)</td></tr>
+          <tr><td>Derivative</td><td>nerdamer <code>diff(f, v)</code>, then <code>simplify</code></td><td>The d/dv setup, Derivative</td></tr>
+          <tr><td>Integral</td><td>nerdamer <code>integrate(f, v)</code>, then <code>simplify</code>, plus <code>+ C</code></td><td>The ∫ setup, Antiderivative</td></tr>
+        </tbody>
+      </table></div>
+      <p>For an equation, Calc rearranges to one side before solving:</p>
+      <div class="eq">
+        <math display="block"><mi>L</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>R</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace width="1em"/><mo>⟹</mo><mspace width="1em"/><mi>L</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mi>R</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>0</mn></math>
+        <span class="cap">Input with no <code>=</code> after <em>solve</em> is treated as <em>expression = 0</em>. Roots come back as a list; an empty list is shown as "no real solution".</span>
+      </div>
+      <h3>Floating-point clean-up</h3>
+      <p>math.js evaluates exact zeros like <code>sin(pi)</code> or <code>cos(pi/2)</code> to about 10<sup>−16</sup>. When a numeric result is that small, Calc asks nerdamer for the exact value and uses it if it is an integer within 10<sup>−9</sup>:</p>
+      <div class="eq">
+        <math display="block"><mrow><mo>|</mo><mi>v</mi><mo>|</mo></mrow><mo>&lt;</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>12</mn></mrow></msup><mspace width="0.6em"/><mo>∧</mo><mspace width="0.6em"/><mi>n</mi><mo>∈</mo><mi>ℤ</mi><mspace width="0.6em"/><mo>∧</mo><mspace width="0.6em"/><mrow><mo>|</mo><mi>v</mi><mo>−</mo><mi>n</mi><mo>|</mo></mrow><mo>≤</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup><mspace width="1em"/><mo>⟹</mo><mspace width="1em"/><mtext>show </mtext><mi>n</mi></math>
+        <span class="cap">v = math.js value, n = nerdamer's exact text. So <code>sin(pi)</code> shows 0, not 1.2246e-16.</span>
+      </div>
+      <h3>4. Rendering</h3>
+      <p>Each answer and step carries a LaTeX string made by nerdamer's <code>toTeX</code>, falling back to math.js's <code>toTex</code>, then to the raw text. KaTeX renders it in HTML mode with <code>throwOnError: false</code>; if rendering still fails the LaTeX is shown as code. The answer also keeps a plain-text form, which is what screen readers hear and what History stores.</p>
+      <h3>Errors</h3>
+      <p>Empty input asks you to enter a problem. If an engine throws, the result panel says <em>Can't solve that yet</em> with the type and the engine's message; nothing hangs. Problems that fail are not added to History.</p>
+      <h3>Stack</h3>
+      <div class="grid">
+        <div class="card"><span class="tag a">UI</span><p>React 18 with Vite, TypeScript.</p></div>
+        <div class="card"><span class="tag a">Numbers</span><p>math.js 13 for evaluation and formatting.</p></div>
+        <div class="card"><span class="tag a">Symbols</span><p>nerdamer 1.1 with its Algebra, Calculus and Solve add-ons.</p></div>
+        <div class="card"><span class="tag a">Typesetting</span><p>KaTeX 0.16.</p></div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <h2>Data and privacy</h2>
+      <p>Calc makes no network requests to solve anything. There is no account, no server and no analytics. Four small settings live in your browser's <code>localStorage</code>:</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Key</th><th>Holds</th></tr></thead>
+        <tbody>
+          <tr><td><code>calc.history.v1</code></td><td>Up to 20 entries: input, plain-text answer, time</td></tr>
+          <tr><td><code>calc.theme.v1</code></td><td><code>system</code>, <code>light</code> or <code>dark</code></td></tr>
+          <tr><td><code>calc.preview.open.v1</code></td><td>Preview on or off (on when missing)</td></tr>
+          <tr><td><code>calc.symbolPad.open.v1</code></td><td>Symbol pad open or closed</td></tr>
+        </tbody>
+      </table></div>
+      <p>If storage is blocked (some private browsing modes), Calc still works and simply forgets between visits.</p>
+    </section>
+
+    <section id="dev">
+      <h2>Deploy and development</h2>
+      <dl class="kv">
+        <dt>Repo</dt><dd><code>calc</code>, served at <code>/calc/</code> (Vite <code>base: '/calc/'</code>).</dd>
+        <dt>Tests</dt><dd>Vitest in jsdom: the solver across all problem types, the preview converter, and caret insertion for the symbol pad.</dd>
+        <dt>CI</dt><dd><code>.github/workflows/deploy-pages.yml</code> on push to main: Node 22, <code>npm ci</code>, test, typecheck, build, validate the artifact (asset paths under <code>/calc/</code>, manifest rooted at <code>/calc/</code> with its icon, no CNAME), then deploy to GitHub Pages.</dd>
+      </dl>
+      <pre>npm ci
+npm test           # vitest run
+npm run typecheck  # tsc --noEmit
+npm run build      # tsc --noEmit &amp;&amp; vite build -> dist/
+npm run dev</pre>
+      <p>This page is <code>public/documentation/index.html</code>, copied into the build unchanged.</p>
+    </section>
+
+    <section id="limits">
+      <h2>Limits and FAQ</h2>
+      <ul>
+        <li>Steps show the setup and the result, not every algebra move in between.</li>
+        <li>Integrals are indefinite only; there are no definite integrals, limits, series, matrices or systems of equations.</li>
+        <li>One variable at a time. With several letters, Calc guesses <code>x</code>, then <code>y</code>, unless you say <em>with respect to</em>.</li>
+        <li>Equation roots can be complex, such as <code>x=i, x=-i</code> for <code>x^2+1=0</code>.</li>
+        <li>Answers use the engine's own form, so factors may be written as <code>(-3+x)*(3+x)</code> rather than <code>(x-3)(x+3)</code>.</li>
+        <li><code>e</code> is always Euler's number, never a variable.</li>
+      </ul>
+      <details class="faq"><summary>Does it work offline?</summary><p>All solving is local, so once the page is loaded it needs no connection. There is no service worker, so the first load does.</p></details>
+      <details class="faq"><summary>Is <code>log</code> base 10 or base e?</summary><p>Base e, the same as <code>ln</code>. Use <code>log10(x)</code> for base 10.</p></details>
+      <details class="faq"><summary>Why did it treat my input as simplify?</summary><p>A bare expression with a free variable, like <code>x^2+2x</code>, has no number to compute, so Calc simplifies it. Add <em>solve</em> or <code>= 0</code> to solve it.</p></details>
+    </section>
+  </main>
+</div>
+
+<footer><div class="in">
+  <span>Calc · harsh.bet</span>
+  <a href="../">Back to Calc</a>
+  <a href="https://github.com/Harsh4873/calc">Source on GitHub</a>
+</div></footer>
+
+<script>
+(function(){
+  var nav=document.querySelector('nav.toc details'),secs=[].slice.call(document.querySelectorAll('main section[id]'));
+  secs.forEach(function(s,i){
+    var h=s.querySelector('h2');if(!h)return;
+    if(!h.querySelector('.n')){var n=document.createElement('span');n.className='n';n.textContent=String(i+1).padStart(2,'0');h.prepend(n)}
+    var a=document.createElement('a');a.href='#'+s.id;a.textContent=h.textContent.replace(/^\d+/,'').trim();nav.appendChild(a);
+  });
+  if(matchMedia('(max-width:900px)').matches)nav.open=false;
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A'&&matchMedia('(max-width:900px)').matches)nav.open=false});
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-20% 0px -70% 0px'});
+    secs.forEach(function(s){io.observe(s)});
+  }
+})();
+</script>
+</body>
+</html>

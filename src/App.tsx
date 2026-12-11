@@ -367,6 +367,11 @@ export default function App() {
           Solved locally in your browser — nothing leaves this device. Powered by math.js and
           nerdamer with KaTeX rendering.
         </p>
+        <p>
+          <a className="footer-link" href={`${import.meta.env.BASE_URL}documentation/`}>
+            Docs: how Calc works
+          </a>
+        </p>
       </footer>
     </div>
   );
